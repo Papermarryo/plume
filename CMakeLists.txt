@@ -14,6 +14,7 @@ include(CMakeDependentOption)
 cmake_dependent_option(SDL_VULKAN_ENABLED "Enable SDL Vulkan integration" OFF IS_LINUX OFF)
 cmake_dependent_option(D3D12_AGILITY_SDK_ENABLED "Enable D3D12 Agility SDK" OFF WIN32 OFF)
 cmake_dependent_option(APPLE_RETINA_ENABLED "Enable Apple Retina display support" ON APPLE ON)
+option(PLUME_D3D12 "Enable D3D12 backend on Windows" OFF)
 option(PLUME_BUILD_EXAMPLES "Build example applications" OFF)
 
 # Windows-specific definitions
@@ -58,7 +59,7 @@ if(APPLE)
         plume_apple.mm
         plume_apple.h
     )
-elseif(WIN32)
+elseif(PLUME_D3D12)
     list(APPEND PLUME_SOURCES
         plume_d3d12.cpp
         plume_d3d12.h
@@ -77,7 +78,7 @@ target_include_directories(plume PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/contrib/VulkanMemoryAllocator/include
 )
 
-if(WIN32)
+if(PLUME_D3D12)
     target_include_directories(plume PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/contrib/D3D12MemoryAllocator/include
     )
